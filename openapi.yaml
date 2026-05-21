@@ -1,0 +1,187 @@
+openapi: 3.0.0
+
+info:
+  title: Camera Stream Service API
+  description: API for Product B Camera Stream Service
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+tags:
+  - name: Camera
+    description: Camera Streaming APIs
+
+paths:
+
+  /api/cameras:
+    get:
+      tags:
+        - Camera
+      summary: Get all cameras
+      responses:
+        '200':
+          description: List of cameras
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Camera'
+
+  /api/cameras/start:
+    post:
+      tags:
+        - Camera
+      summary: Start camera stream
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+                cameraId:
+                  type: string
+                  example: cam1
+
+                rtspUrl:
+                  type: string
+                  example: rtsp://demo.stream/live
+
+      responses:
+        '200':
+          description: Camera stream started successfully
+
+          content:
+            application/json:
+              schema:
+                type: object
+
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+
+                  message:
+                    type: string
+                    example: Camera stream started
+
+  /api/cameras/stop:
+    post:
+      tags:
+        - Camera
+      summary: Stop camera stream
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+                cameraId:
+                  type: string
+                  example: cam1
+
+      responses:
+        '200':
+          description: Camera stream stopped successfully
+
+          content:
+            application/json:
+              schema:
+                type: object
+
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+
+                  message:
+                    type: string
+                    example: Camera stream stopped
+
+  /api/cameras/{cameraId}/status:
+    get:
+      tags:
+        - Camera
+      summary: Get camera status
+
+      parameters:
+        - in: path
+          name: cameraId
+          required: true
+
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Camera status information
+
+          content:
+            application/json:
+              schema:
+                type: object
+
+                properties:
+                  cameraId:
+                    type: string
+                    example: cam1
+
+                  status:
+                    type: string
+                    example: ONLINE
+
+  /api/cameras/{cameraId}/snapshot:
+    get:
+      tags:
+        - Camera
+      summary: Get camera snapshot
+
+      parameters:
+        - in: path
+          name: cameraId
+          required: true
+
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Snapshot image
+
+components:
+
+  schemas:
+
+    Camera:
+      type: object
+
+      properties:
+
+        id:
+          type: string
+          example: cam1
+
+        name:
+          type: string
+          example: Front Door Camera
+
+        rtspUrl:
+          type: string
+          example: rtsp://demo.stream/live
+
+        status:
+          type: string
+          example: ONLINE
+
+        createdAt:
+          type: string
+          example: 2026-05-21T20:00:00Z
